@@ -20,3 +20,9 @@ import Matching
 #print axioms BipartiteRank.rank_two_types
 #print axioms BipartiteRank.rank_two_column_types
 #print axioms BipartiteRank.rank_of_matrix_rank_le_two
+#print axioms BipartiteRank.Front.separated
+#print axioms BipartiteRank.Front.Slice.rank_le
+#print axioms BipartiteRank.Front.rank_of_two_minors
+#print axioms BipartiteRank.Front.rank_reflected
+#print axioms BipartiteRank.rank_one_end_row
+#print axioms BipartiteRank.rank_one_end_column

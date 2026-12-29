@@ -13,6 +13,7 @@ Here $M$ is the set of perfect matchings, encoded by their permutations. The ran
 
 | Result | Verification |
 | --- | --- |
+| One endpoint row or column can be arbitrary when the rest on that side have at most two neighborhood types. A weaker hypothesis on the individual cofactors suffices. | [Proof](EndRow.md) and [Lean](Matching/Endpoint.lean) |
 | If the ordinary rational matrix rank is at most two, the matching rank is at most $D$. This includes arbitrary pairs of row neighborhoods. | [Proof](TwoTypes.md) and [Lean](Matching/Binary.lean) |
 | At most two usable destinations per row imply rank at most $\lfloor N/2\rfloor$. | [Lean](Matching/Two.lean) |
 | A sufficient condition on a chain of polynomial translation systems implies the proposed bound. | [Lean](Matching/Shift.lean) |

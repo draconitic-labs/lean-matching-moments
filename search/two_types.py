@@ -7,11 +7,13 @@ from random import Random
 from flint import fmpz_mat
 
 
-def predict(colors, masks):
+def predict(colors, masks, points=None):
     n = len(colors)
     counts = [colors.count(b) for b in (0, 1)]
+    if points is None:
+        points = [2**j for j in range(n)]
     vectors = [
-        [[1 << (k*j) if (m >> j) & 1 else 0 for j in range(n)]
+        [[points[j]**k if (m >> j) & 1 else 0 for j in range(n)]
          for k in range(n)] for m in masks
     ]
 

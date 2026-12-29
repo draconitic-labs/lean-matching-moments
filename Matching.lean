@@ -6,3 +6,4 @@ public import Matching.Certificate
 public import Matching.Rectangle
 public import Matching.Two
 public import Matching.Binary
+public import Matching.Endpoint
