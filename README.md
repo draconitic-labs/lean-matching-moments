@@ -14,11 +14,45 @@ Here $M$ is the set of perfect matchings, encoded by their permutations. The ran
 | Result | Verification |
 | --- | --- |
 | The complete graph has rank exactly $D$. | [Lean](Matching/Complete.lean) |
+| Deleting one rectangle of edges gives an exact rank formula whenever a perfect matching remains. | [Lean](Matching/Rectangle.lean) |
+| A determinant test for arbitrary groups of repeated rows gives the first nonzero moment under a block condition. | [Lean](Matching/Sweep.lean) |
 | If $1\le \lvert M\rvert\le 2d+1$, then the rank is at most $d$. In particular, the proposed bound holds through $N(N-1)+1$ matchings. | [Lean](Matching/Sparse.lean) |
 | Certificates that recover small parts of the matching count imply the proposed bound. | [Lean](Matching/Certificate.lean) |
 | Every graph with a perfect matching and $N\le 9$ satisfies the bound. In fact this works for **every nonempty subset of permutations** at those sizes. | [Integer checker](verify.cpp) and [tables](tables/) |
 
-The first three rows are general theorems. The last row uses an external exhaustive computation over permutations. Its numerical tables are checked in C++, outside Lean.
+The last row uses an external exhaustive computation over permutations. Its numerical tables are checked in C++, outside Lean.
+
+## One missing rectangle
+
+Let $A$ be the adjacency matrix. If its set of zero entries is $R\times S$ and $|R|+|S|\le N$, the rank equals
+
+$$
+\binom r2+\binom{N-r}2,\qquad r=\min(|R|,|S|).
+$$
+
+For example, deleting any $3\times 5$ rectangle at $N=10$ gives $3+21=24$, down from $45$. The row and column labels in the rectangle can be scattered arbitrarily.
+
+**A coefficient for repeated rows.** Partition the rows so that rows in the same group have identical neighborhoods. Let $h_i$ count the later rows in the same group as $i$, and put $L=\sum_i h_i$ and $w(k)=\sum_i i k_i$. The multinomial expansion gives
+
+$$
+G_m=\sum_{\sum k_i=m}
+\binom m{k_0,\ldots,k_{N-1}} X^{w(k)}
+\det\big(A_{ij}Y^{j k_i}\big)_{i,j}.
+$$
+
+A nonzero determinant requires distinct exponents within each group. In every suffix of the row order their sum is therefore at least the sum of the corresponding $h_i$. Thus $m\ge L$. Adding the bounds over all suffixes starting at $1,\ldots,N-1$ gives $w(k)\ge w(h)$. If $m=L$ and the weights agree, all suffix sums agree, so $k=h$. In particular
+
+$$
+[X^{w(h)}]G_L = \binom L{h_0,\ldots,h_{N-1}} \det\big(A_{ij}Y^{j h_i}\big)_{i,j}.
+$$
+
+This isolates one term with **the original two variables**. See [Staircase](Matching/Staircase.lean) and [LayerRank](Matching/LayerRank.lean).
+
+**A determinant test.** Suppose the kernel equations imply one equation per row of the form $\sum_{j\in B_i} Y^{jh_i}v_j=0$. Assume that blocks at equal heights are disjoint, and that each block meeting an earlier block at a strictly lower height contains it. Also assume that every set of columns meets at least as many indexed blocks as its size.
+
+Take a nonzero polynomial vector $v$ in the kernel, with support $T$. Every block meeting $T$ must have at least two indices $p<q$ tied for the largest value of $\deg v_j+jh_i$ on $B_i\cap T$. Otherwise the leading term cannot cancel. Assign $p$ to this block. No block at the same height can use $p$ again. At a higher height any block containing $p$ also contains $q$, and $q$ now scores strictly higher. Thus the assigned indices are distinct. They all lie in $T$ and none is its largest member. This contradicts the assumed block count. See [Sweep](Matching/Sweep.lean).
+
+**Applying the test.** Transposing sends each matching to its inverse and exchanges $X,Y$, so take $|R|=r\le |S|=s$. Use the two row groups $R,R^c$. At each height below $r$ there is an equation on $S^c$ and one on all columns. Subtract to get separate blocks $S^c,S$. Higher heights have just one block on all columns. Any nonempty set confined to $S$ meets $N-r\ge s$ blocks. One confined to $S^c$ meets $N-r\ge N-s$. A set meeting both meets all $N$. Hence the determinant is nonzero, and the first possible degree $L$ is attained. See [Rectangle](Matching/Rectangle.lean).
 
 ## Why a counting certificate works
 
