@@ -26,3 +26,14 @@ import Matching
 #print axioms BipartiteRank.Front.rank_reflected
 #print axioms BipartiteRank.rank_one_end_row
 #print axioms BipartiteRank.rank_one_end_column
+#print axioms BipartiteRank.Mixed.sparse_zeros
+#print axioms BipartiteRank.Mixed.count_samples
+#print axioms BipartiteRank.Mixed.detect
+#print axioms BipartiteRank.Mixed.rank_of_mixed
+#print axioms BipartiteRank.Mixed.by_count
+#print axioms BipartiteRank.Exchange.Orbit.bound
+#print axioms BipartiteRank.Exchange.Orbit.budget
+#print axioms BipartiteRank.Mixed.exists_first
+#print axioms BipartiteRank.Mixed.block_budget
+#print axioms BipartiteRank.Mixed.rank_of_first
+#print axioms BipartiteRank.Mixed.rank_of_one_degree
