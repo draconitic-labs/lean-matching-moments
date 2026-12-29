@@ -13,6 +13,7 @@ Here $M$ is the set of perfect matchings, encoded by their permutations. The ran
 
 | Result | Verification |
 | --- | --- |
+| If the ordinary rational matrix rank is at most two, the matching rank is at most $D$. This includes arbitrary pairs of row neighborhoods. | [Proof](TwoTypes.md) and [Lean](Matching/Binary.lean) |
 | At most two usable destinations per row imply rank at most $\lfloor N/2\rfloor$. | [Lean](Matching/Two.lean) |
 | A sufficient condition on a chain of polynomial translation systems implies the proposed bound. | [Lean](Matching/Shift.lean) |
 | The complete graph has rank exactly $D$. | [Lean](Matching/Complete.lean) |

@@ -16,3 +16,7 @@ import Matching
 #print axioms BipartiteRank.Shift.insert_forced
 #print axioms BipartiteRank.Shift.affine_regular
 #print axioms BipartiteRank.rank_le_half_of_two
+#print axioms BipartiteRank.nonzero_of_weight
+#print axioms BipartiteRank.rank_two_types
+#print axioms BipartiteRank.rank_two_column_types
+#print axioms BipartiteRank.rank_of_matrix_rank_le_two
