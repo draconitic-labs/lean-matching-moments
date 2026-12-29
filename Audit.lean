@@ -10,3 +10,9 @@ import Matching
 #print axioms BipartiteRank.Layers.cert_of_sweep
 #print axioms BipartiteRank.rank_swap
 #print axioms BipartiteRank.rank_rectangle
+#print axioms BipartiteRank.Shift.rank_of_chain
+#print axioms BipartiteRank.Shift.rank_of_regular
+#print axioms BipartiteRank.Shift.insert_row
+#print axioms BipartiteRank.Shift.insert_forced
+#print axioms BipartiteRank.Shift.affine_regular
+#print axioms BipartiteRank.rank_le_half_of_two

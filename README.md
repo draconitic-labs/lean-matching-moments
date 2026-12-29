@@ -13,6 +13,8 @@ Here $M$ is the set of perfect matchings, encoded by their permutations. The ran
 
 | Result | Verification |
 | --- | --- |
+| At most two usable destinations per row imply rank at most $\lfloor N/2\rfloor$. | [Lean](Matching/Two.lean) |
+| A sufficient condition on a chain of polynomial translation systems implies the proposed bound. | [Lean](Matching/Shift.lean) |
 | The complete graph has rank exactly $D$. | [Lean](Matching/Complete.lean) |
 | Deleting one rectangle of edges gives an exact rank formula whenever a perfect matching remains. | [Lean](Matching/Rectangle.lean) |
 | A determinant test for arbitrary groups of repeated rows gives the first nonzero moment under a block condition. | [Lean](Matching/Sweep.lean) |
@@ -21,6 +23,35 @@ Here $M$ is the set of perfect matchings, encoded by their permutations. The ran
 | Every graph with a perfect matching and $N\le 9$ satisfies the bound. In fact this works for **every nonempty subset of permutations** at those sizes. | [Integer checker](verify.cpp) and [tables](tables/) |
 
 The last row uses an external exhaustive computation over permutations. Its numerical tables are checked in C++, outside Lean.
+
+## A criterion using translated polynomials
+
+Fix a perfect matching $ρ$ and put $w_{ij}=X^iY^j$. Restrict the rows to $S$ and the columns to $ρ(S)$, keeping the original labels. For each retained column take a polynomial $P_j(Z)$ with coefficients in $\mathbb Z[X,Y]$. Consider the system
+
+$$
+\sum_{j\in ρ(S),\ E(i,j)} P_j(Z+w_{ij})=0 \qquad (i\in S).
+$$
+
+Call this system regular at $d$ if every solution of degree at most $d$ has zero coefficient of $Z^d$ in every component. **If one can add the rows in an order for which each new system is regular at its number of previous rows, the rank is at most $D$.** This is [Shift.rank_of_chain](Matching/Shift.lean). Establishing such regularity in general is open here.
+
+To see the cost of adding row $r$, allow a blank in that row, with the other rows matched and the unused column $j$ recorded. Give the partial matching the sign it would have after filling the blank with $j$, even if that edge is absent. Let $F$ be its weight without row $r$. For each $j$ form the signed sum of $F^k$, and let $l$ be the least index with some nonzero sum. This index is at most the old rank, by taking $j=ρ(r)$.
+
+Now take $P_j$ to be the corresponding signed sum of $(Z+F)^{l+d}$. All coefficients above $d$ vanish, and at least one coefficient at $d$ is nonzero. For any old row $i$, the translated sum vanishes by exchanging the destinations of rows $i$ and $r$. For the new row it is the signed sum of $(Z+F_π)^{l+d}$ over actual matchings of the enlarged system. If all moments through $l+d$ vanished, we would contradict regularity. Adding this row therefore costs at most $d$.
+
+## Two destinations per row
+
+Suppose each row uses at most two different columns across all perfect matchings. Delete unused edges. The affine case $d=1$ of the translation criterion holds for every restriction along $ρ$.
+
+Write $P_j=a_j+b_j Z$. If $b_{ρ(i)}\ne0$, row $i$ must have a second column $k$ in the restriction. Comparing coefficients gives
+
+$$
+b_k=-b_{ρ(i)},\qquad
+a_k b_k=a_{ρ(i)} b_{ρ(i)}+b_{ρ(i)}^2(w_{i,ρ(i)}-w_{i,k}).
+$$
+
+Starting at a nonzero slope, one can continue from $k$ using its matched row. The square of the slope stays fixed and nonzero. At each step the normalized change in $a_j b_j$ has coefficient sum one on the reference matching's monomials. No closed walk is possible. Finiteness rules out the initial nonzero slope. [Two.lean](Matching/Two.lean) implements the argument by maximizing this integer sum, without dividing in the polynomial ring.
+
+To bound the rank, remove a row together with its matched column. If that row had no second destination, it can be restored at cost zero. Otherwise first remove the row matched to its second destination, then remove the original row. Restoring them in reverse order costs at most one in total. Induction gives $\lfloor N/2\rfloor$. For example, disjoint complete two-by-two blocks allow $2^{N/2}$ matchings when $N$ is even.
 
 ## One missing rectangle
 
