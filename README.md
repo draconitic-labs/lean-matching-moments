@@ -13,6 +13,7 @@ Here $M$ is the set of perfect matchings, encoded by their permutations. The ran
 
 | Result | Verification |
 | --- | --- |
+| If $N=2p$ with $p$ prime, repeat the first $p$ columns once. The rank bound holds if the two vertical halves of that block have at most $r,c$ holes per row and column in their intersection and $2rc<p$. | [Proof and examples](Twins.md) and [Lean](Matching/TwinRank.lean) |
 | Repeat a prime-size block with at most $r,c$ holes per row and column and $rc<p$. Any number of repeats works with a complete final corner, or an almost full corner of size $p-1$ under a further bound. | [Proof and examples](Periodic.md) and [Lean](Matching/PeriodRank.lean) |
 | If $N+1$ is prime, one nonzero Fourier determinant suffices. It exists with at most $h$ missing entries per row and column if $4h^2<N$. | [Proof and examples](OneLess.md) and [Lean](Matching/MinusDense.lean) |
 | From ordinary rank $r$ we get a lower bound $Nq-r\binom{q+1}2$ for every $q$. A determinant with at most $2N$ rows can certify equality. | [Proof and examples](Blocks.md) and [Lean](Matching/Factors.lean) |

@@ -17,3 +17,4 @@ public import Matching.Window
 public import Matching.Factors
 public import Matching.MinusDense
 public import Matching.PeriodRank
+public import Matching.TwinRank
