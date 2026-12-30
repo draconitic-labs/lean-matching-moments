@@ -21,9 +21,9 @@ open Finset MvPolynomial
 namespace BipartiteRank
 
 section
-variable {I J R : Type*} [Fintype I] [Fintype J] [CommRing R] [IsDomain R] [CharZero R]
+variable {I J R : Type*} [Fintype I] [Fintype J] [CommRing R] [IsDomain R]
 
-omit [IsDomain R] [CharZero R] in
+omit [IsDomain R] in
 private theorem newton (x : I → R) (k : ℕ) :
     k * eval x (esymm I R k) =
       (-1 : R) ^ (k + 1) * ∑ a ∈ antidiagonal k with a.1 < k,
@@ -32,13 +32,14 @@ private theorem newton (x : I → R) (k : ℕ) :
     congrArg (eval x) (mul_esymm_eq_sum I R k)
 
 private theorem equal_esymm (x : I → R) (y : J → R) {d : ℕ}
+    (hchar : ∀ k : ℕ, k ≠ 0 → k ≤ d → (k : R) ≠ 0)
     (h : ∀ m ≤ d, ∑ i, x i ^ m = ∑ j, y j ^ m) (k : ℕ) (hk : k ≤ d) :
     eval x (esymm I R k) = eval y (esymm J R k) := by
   induction k using Nat.strong_induction_on with
   | ind k ih =>
     by_cases h0 : k = 0
     · simp [h0]
-    apply mul_left_cancel₀ (Nat.cast_ne_zero (R := R) |>.mpr h0)
+    apply mul_left_cancel₀ (hchar k h0 hk)
     rw [newton, newton]
     congr 1
     apply sum_congr rfl
@@ -47,13 +48,16 @@ private theorem equal_esymm (x : I → R) (y : J → R) {d : ℕ}
     have hes := mem_antidiagonal.mp h1
     rw [ih a.1 h2 (le_trans h2.le hk), h a.2 (by omega)]
 
-omit [IsDomain R] [CharZero R] in
+omit [IsDomain R] in
 private theorem top_esymm (x : I → R) :
     eval x (esymm I R (Fintype.card I)) = ∏ i, x i := by
   rw [esymm, ← card_univ, powersetCard_self, sum_singleton, map_prod]
   simp
 
-theorem translated_products (x : I → R) (y : J → R) (u : R) {d : ℕ}
+/-- Newton's argument works whenever every positive index through d
+is nonzero in the coefficient domain. -/
+theorem translated_products_of_cast (x : I → R) (y : J → R) (u : R) {d : ℕ}
+    (hchar : ∀ k : ℕ, k ≠ 0 → k ≤ d → (k : R) ≠ 0)
     (h : ∀ m ≤ d, ∑ i, x i ^ m = ∑ j, y j ^ m)
     (hx : Fintype.card I ≤ d) (he : Fintype.card I = Fintype.card J) :
     ∏ i, (x i + u) = ∏ j, (y j + u) := by
@@ -64,8 +68,14 @@ theorem translated_products (x : I → R) (y : J → R) (u : R) {d : ℕ}
     intro t ht
     have htd : t ≤ d := by have := mem_range.mp ht; omega
     simp only [← Finset.sum_mul, h t htd]
-  have hh := equal_esymm (fun i ↦ x i + u) (fun j ↦ y j + u) hs _ hx
+  have hh := equal_esymm (fun i ↦ x i + u) (fun j ↦ y j + u) hchar hs _ hx
   rwa [top_esymm, he, top_esymm] at hh
+
+theorem translated_products [CharZero R] (x : I → R) (y : J → R) (u : R) {d : ℕ}
+    (h : ∀ m ≤ d, ∑ i, x i ^ m = ∑ j, y j ^ m)
+    (hx : Fintype.card I ≤ d) (he : Fintype.card I = Fintype.card J) :
+    ∏ i, (x i + u) = ∏ j, (y j + u) := by
+  exact translated_products_of_cast x y u (fun _ hk _ ↦ Nat.cast_ne_zero.mpr hk) h hx he
 
 end
 

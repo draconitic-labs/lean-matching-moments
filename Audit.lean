@@ -238,3 +238,16 @@ import Matching
 #print axioms BipartiteRank.Twin.upper_reduced
 #print axioms BipartiteRank.Twin.rank_of_test
 #print axioms BipartiteRank.Twin.rank_of_twins
+#print axioms BipartiteRank.translated_products_of_cast
+#print axioms BipartiteRank.Digits.reduce_injective
+#print axioms BipartiteRank.Digits.separate
+#print axioms BipartiteRank.Digits.mark_moment
+#print axioms BipartiteRank.Digits.rank_mark
+#print axioms BipartiteRank.Digits.digit_window
+#print axioms BipartiteRank.Digits.digit_sizes
+#print axioms BipartiteRank.Digits.rank_rare_prime
+#print axioms BipartiteRank.Digits.rank_rare
+#print axioms BipartiteRank.Digits.front_eq
+#print axioms BipartiteRank.Digits.front_coeff
+#print axioms BipartiteRank.Digits.rank_rare_sum_prime
+#print axioms BipartiteRank.Digits.rank_rare_sum

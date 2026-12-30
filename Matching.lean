@@ -18,3 +18,4 @@ public import Matching.Factors
 public import Matching.MinusDense
 public import Matching.PeriodRank
 public import Matching.TwinRank
+public import Matching.Pair
