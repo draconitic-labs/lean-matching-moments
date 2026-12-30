@@ -81,3 +81,10 @@ import Matching
 #print axioms BipartiteRank.Fourier.squared
 #print axioms BipartiteRank.Fourier.rank_of_test
 #print axioms BipartiteRank.Fourier.rank_dense
+#print axioms BipartiteRank.Filled.Block.upper
+#print axioms BipartiteRank.Filled.Block.lower
+#print axioms BipartiteRank.Filled.Block.leading
+#print axioms BipartiteRank.Filled.Block.nonsingular
+#print axioms BipartiteRank.Filled.Block.first
+#print axioms BipartiteRank.Filled.Block.exact_iff
+#print axioms BipartiteRank.Filled.Block.challenge

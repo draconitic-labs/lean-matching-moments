@@ -12,3 +12,4 @@ public import Matching.Jet
 public import Matching.EdgePair
 public import Matching.Energy
 public import Matching.Fourier
+public import Matching.Filled
