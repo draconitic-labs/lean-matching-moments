@@ -14,3 +14,4 @@ public import Matching.Energy
 public import Matching.Fourier
 public import Matching.Filled
 public import Matching.Window
+public import Matching.Factors
