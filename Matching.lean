@@ -8,3 +8,7 @@ public import Matching.Two
 public import Matching.Binary
 public import Matching.Endpoint
 public import Matching.Minimum
+public import Matching.Jet
+public import Matching.EdgePair
+public import Matching.Energy
+public import Matching.Fourier
