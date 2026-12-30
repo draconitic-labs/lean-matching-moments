@@ -88,3 +88,10 @@ import Matching
 #print axioms BipartiteRank.Filled.Block.first
 #print axioms BipartiteRank.Filled.Block.exact_iff
 #print axioms BipartiteRank.Filled.Block.challenge
+#print axioms BipartiteRank.Projection.some_coeff
+#print axioms BipartiteRank.Projection.moment
+#print axioms BipartiteRank.Projection.rank_of_interpolation
+#print axioms BipartiteRank.Projection.transfer
+#print axioms BipartiteRank.Projection.rank_of_window
+#print axioms BipartiteRank.Projection.rank_of_mod
+#print axioms BipartiteRank.Projection.challenge

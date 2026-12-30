@@ -13,6 +13,7 @@ Here $M$ is the set of perfect matchings, encoded by their permutations. The ran
 
 | Result | Verification |
 | --- | --- |
+| One nonzero determinant modulo an integer gives the proposed bound for an individual graph. | [Test and proof](Window.md) and [Lean](Matching/Window.lean) |
 | A filled rectangle with $q>0$ more rows and columns combined than $N$ gives rank $\binom q2$ exactly when the ordinary rank is $N+1-q$. | [Proof and example](Filled.md) and [Lean](Matching/Filled.lean) |
 | For prime $N$, the rank is at most $D$ if at most $r$ entries are missing per row, $c$ per column and $rc<N$. A norm test also works at other sizes. | [Proof and examples](Fourier.md) and [Lean](Matching/Fourier.lean) |
 | Different numbers of even and odd matchings through any prescribed pair of edges imply rank at most $D$. | [Proof](Digits.md) and [Lean](Matching/EdgePair.lean) |
