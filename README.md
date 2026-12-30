@@ -13,6 +13,7 @@ Here $M$ is the set of perfect matchings, encoded by their permutations. The ran
 
 | Result | Verification |
 | --- | --- |
+| Two graphs reverse the comparison with the rational kernel. One can prescribe exactly which rational quadratic coefficient cancels the cubic term. | [Proof](Kernels.md) and [integer checks](search/kernels.py) |
 | At any fixed weight, the least surviving degree plus the number of nonzero (column, degree) pairs minus one bounds the rank when it fits in the budget. A two-row exchange bounds every exponent of a minimum-cost assignment. | [Proof and examples](Mixed.md) and [Lean](Matching/Minimum.lean) |
 | One endpoint row or column can be arbitrary when the rest on that side have at most two neighborhood types. A weaker hypothesis on the individual cofactors suffices. | [Proof](EndRow.md) and [Lean](Matching/Endpoint.lean) |
 | If the ordinary rational matrix rank is at most two, the matching rank is at most $D$. This includes arbitrary pairs of row neighborhoods. | [Proof](TwoTypes.md) and [Lean](Matching/Binary.lean) |
