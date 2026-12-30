@@ -13,6 +13,7 @@ Here $M$ is the set of perfect matchings, encoded by their permutations. The ran
 
 | Result | Verification |
 | --- | --- |
+| If $N+1$ is prime, one nonzero Fourier determinant suffices. It exists with at most $h$ missing entries per row and column if $4h^2<N$. | [Proof and examples](OneLess.md) and [Lean](Matching/MinusDense.lean) |
 | From ordinary rank $r$ we get a lower bound $Nq-r\binom{q+1}2$ for every $q$. A determinant with at most $2N$ rows can certify equality. | [Proof and examples](Blocks.md) and [Lean](Matching/Factors.lean) |
 | One nonzero determinant modulo an integer gives the proposed bound for an individual graph. | [Test and proof](Window.md) and [Lean](Matching/Window.lean) |
 | A filled rectangle with $q>0$ more rows and columns combined than $N$ gives rank $\binom q2$ exactly when the ordinary rank is $N+1-q$. | [Proof and example](Filled.md) and [Lean](Matching/Filled.lean) |
